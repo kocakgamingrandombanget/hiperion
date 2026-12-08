@@ -70,3 +70,11 @@ dialog{width:min(460px,calc(100% - 32px));max-height:88dvh;overflow:auto;overscr
 @media(max-width:370px){.hero .actions{flex-wrap:wrap}.primary,.secondary{padding-inline:10px;font-size:.9rem}.hero-inner{min-height:455px}.nav-wrap{gap:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 @media(min-width:701px){nav a{align-self:stretch}}
+
+.server-activity{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;width:fit-content;max-width:100%;margin:0 0 20px;padding:7px 11px;border:1px solid #82907879;border-radius:4px;background:#152017df;color:#e9efe3;font:600 .875rem/1.45 var(--mono)}
+.server-activity[hidden]{display:none}
+.server-state,.player-count{display:inline-flex;align-items:center;gap:8px}
+.server-state i{width:8px;height:8px;background:#b2baab;flex-shrink:0}
+.server-activity[data-state=online] .server-state i{background:#abdf72}
+.server-activity[data-state=offline] .server-state i{background:#f09c82}
+.player-count{border-left:1px solid #677361;padding-left:12px;font-variant-numeric:tabular-nums}.player-count .ui{height:16px;width:16px}
