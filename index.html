@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#121611">
+  <meta name="description" content="Portal Hiperion Reborn untuk pemain Minecraft Bedrock Indonesia. Temukan alamat server dan panduan bergabung dari HP atau Windows.">
+  <title>Hiperion Reborn · Server Minecraft Bedrock</title>
+  <link rel="icon" href="./assets/grass-block.png">
+  <link rel="preload" href="./assets/blocks.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./server-config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#utama">Lewati navigasi</a>
+<header><div class="wrap nav-wrap">
+  <a class="brand" href="#beranda" aria-label="Hiperion Reborn, beranda"><img src="./assets/grass-block.png" alt="" width="42" height="42"><span>HIPERION<small>REBORN</small></span></a>
+  <nav aria-label="Navigasi utama" id="nav"><a href="#beranda" aria-current="location">Beranda</a><a href="#dunia">Eksplorasi</a><a href="#panduan">Cara Bermain</a></nav>
+  <div class="nav-actions"><button class="copy-top" data-copy><span data-icon="copy"></span><span>Salin IP</span></button><button id="menu" class="icon-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><span data-icon="menu"></span></button></div>
+</div></header>
+<main id="utama">
+<section class="hero" id="beranda" aria-labelledby="judul">
+  <div class="hero-art"></div><div class="wrap hero-inner">
+   <div class="hero-copy">
+    <span class="edition"><span class="mini-block"></span> MINECRAFT BEDROCK EDITION</span>
+    <h1 id="judul">HIPERION<br><em>REBORN</em></h1>
+    <p>Satu blok pertama, seribu kemungkinan. Mulai petualanganmu bersama pemain Bedrock Indonesia.</p>
+    <div class="actions"><button class="primary" data-join><span data-icon="play"></span>Main Sekarang</button><a class="secondary" href="#dunia"><span data-icon="compass"></span>Jelajahi Dunia</a></div>
+   </div><div class="scene"><span data-icon="pin"></span> OVERWORLD</div>
+  </div>
+</section>
+<section class="connection" aria-label="Informasi koneksi"><div class="wrap stats">
+  <div class="stat addr"><span class="stat-icon" data-icon="server"></span><div><span class="label">ALAMAT SERVER</span><strong data-host>play.hiperion.my.id</strong></div><button class="small-copy" data-copy aria-label="Salin alamat server"><span data-icon="copy"></span></button></div>
+  <div class="stat"><span class="stat-icon" data-icon="port"></span><div><span class="label">PORT BEDROCK</span><strong data-port>19132</strong></div></div>
+  <div class="stat"><span class="stat-icon" data-icon="globe"></span><div><span class="label">KOMUNITAS</span><strong>Indonesia</strong></div></div>
+</div></section>
+<section class="wrap section" id="dunia" aria-labelledby="dunia-title">
+  <div class="kicker"><i></i> ATLAS DUNIA</div>
+  <div class="section-head"><h2 id="dunia-title">Jelajahi dimensi<span>.</span></h2><p>Kenali tiga dimensi Minecraft sebelum berpetualang.</p></div>
+  <div class="cards" id="cards"></div>
+</section>
+<section class="guide" id="panduan" aria-labelledby="guide-title"><div class="wrap guide-layout">
+ <div><div class="kicker"><i></i> PANDUAN PEMAIN</div><h2 id="guide-title">Cara bergabung<span>.</span></h2><p>Pilih perangkatmu untuk melihat cara menambahkan Hiperion Reborn ke daftar server.</p>
+ <div class="device-group" role="group" aria-label="Pilih perangkat"><button data-device="hp" aria-pressed="true"><span data-icon="phone"></span>HP</button><button data-device="pc" aria-pressed="false"><span data-icon="monitor"></span>Windows</button></div></div>
+ <ol id="steps" class="steps" aria-live="polite"></ol>
+</div></section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="#beranda"><img src="./assets/grass-block.png" width="32" height="32" alt=""><span>HIPERION<small>REBORN</small></span></a><p>Server komunitas independen. Tidak berafiliasi dengan Mojang atau Microsoft.</p></div></footer>
+<dialog id="dialog" aria-labelledby="dialog-title"><button class="close icon-btn" aria-label="Tutup dialog" autofocus><span data-icon="x"></span></button><div id="dialog-body"></div></dialog>
+<div class="toast" role="status" aria-live="polite" id="toast"></div>
+</body></html>
