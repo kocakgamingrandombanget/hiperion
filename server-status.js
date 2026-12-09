@@ -17,9 +17,9 @@
 
   async function request(url) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 10_000);
+    const timeout = setTimeout(() => controller.abort(), 25_000);
     try {
-      const response = await fetch(url, { signal: controller.signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
+      const response = await fetch(url, { signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
       if (!response.ok) throw new Error('Pemeriksaan gagal');
       return await response.json();
     } finally {
@@ -34,22 +34,10 @@
         !/^\d{1,5}$/.test(portText) || +portText < 1 || +portText > 65535) return { online: null };
     const addressHost = host.includes(':') ? '[' + host.replace(/^\[|\]$/g, '') + ']' : host;
     const target = addressHost + ':' + Number(portText);
-    let primaryUnreachable = false;
-    try {
-      const data = await request('https://www.minecraftpinger.com/api/v1/' + target);
-      if (data?.message === 'ok' && data.server?.edition === 'bedrock') {
-        return { online: true, players: data.server.players };
-      }
-      primaryUnreachable = data?.message === 'ok' && data.server === null;
-    } catch {
-      // The secondary checker can still confirm a reachable server.
-    }
-    try {
-      const data = await request('https://api.mcsrvstat.us/bedrock/3/' + target);
-      if (data?.online === true) return data;
-      if (primaryUnreachable && data?.online === false) return { online: false };
-    } catch {
-      // An unavailable status service is inconclusive.
+    const data = await request('https://www.minecraftpinger.com/api/v1/' + target);
+    if (data?.message === 'ok') {
+      if (data.server?.edition === 'bedrock') return { online: true, count: data.server.players?.online };
+      if (data.server === null) return { online: false };
     }
     return { online: null };
   }
@@ -61,14 +49,9 @@
     try {
       const result = await readStatus();
       if (result.online === true) {
-        const count = result.players?.online;
-        const max = result.players?.max;
-        let players = 'Pemain: —';
-        if (Number.isSafeInteger(count) && count >= 0) {
-          players = Number.isSafeInteger(max) && max > 0 && max >= count
-            ? count + ' / ' + max + ' pemain'
-            : count + ' pemain online';
-        }
+        const players = Number.isSafeInteger(result.count) && result.count >= 0
+          ? result.count + ' pemain online'
+          : 'Pemain: —';
         render('online', 'Server online', players);
       } else if (result.online === false) {
         render('offline', 'Tidak terjangkau', 'Pemain: —');

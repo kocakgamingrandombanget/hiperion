@@ -24,4 +24,4 @@ Menu **Portal Member** membuka pendaftaran, dashboard member, dan dashboard admi
 
 ## Status Bedrock
 
-Website memeriksa alamat dan port di `server-config.js` melalui [MinecraftPinger](https://www.minecraftpinger.com/). Jika layanan pertama belum mengonfirmasi server Bedrock online, website memeriksa [MCSrvStat](https://api.mcsrvstat.us/). Jumlah pemain berasal dari layanan yang mengonfirmasi server online. Label **Tidak terjangkau** hanya muncul jika kedua pemeriksa memberikan hasil negatif. Hasil yang belum pasti menampilkan **Status belum tersedia**. Pengecekan diulang setiap 60 detik selama halaman aktif.
+Website memeriksa alamat dan port di `server-config.js` melalui [MinecraftPinger](https://www.minecraftpinger.com/). Saat server Bedrock terdeteksi, beranda menampilkan status dan jumlah pemain online. Jika MinecraftPinger melaporkan server tidak terjangkau, label berubah menjadi **Tidak terjangkau**. Gangguan layanan atau data yang belum pasti menampilkan **Status belum tersedia**. Pemeriksaan diulang setiap 60 detik selama halaman aktif.
