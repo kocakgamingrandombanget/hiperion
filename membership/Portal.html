@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+<base target="_top"><meta charset="utf-8">
+<style>
+:root{color-scheme:dark;--green:#abdf72;--line:#3a4738;--muted:#c0c9b8}*{box-sizing:border-box}body{margin:0;background:#141914;color:#f4f6ef;font:16px/1.55 system-ui,sans-serif}header{border-bottom:1px solid var(--line);background:#1c231b}header>div,main{width:min(900px,92%);margin:auto}header>div,.horizontal,.buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header>div{min-height:64px;justify-content:space-between}a{color:var(--green)}header a{text-decoration:none;color:inherit}header b{letter-spacing:.08em}main{padding:35px 0 64px}.panel{max-width:570px;background:#1e261d;border:1px solid var(--line);border-radius:6px;padding:clamp(16px,4vw,30px);margin-bottom:18px}.wide{max-width:none}h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(1.9rem,6vw,2.7rem);letter-spacing:-.045em}h3{font-size:1.05rem}p,small,dt{color:var(--muted)}small{display:block;font-size:.9rem}label{display:block;font-weight:600;margin:12px 0 5px}input,select,button{font:inherit;border-radius:4px}input,select{width:100%;color:#f4f6ef;background:#141b14;border:1px solid #65745b;padding:10px}input[type=checkbox]{width:auto}.check{font-weight:400;line-height:1.4}.buttons{margin:17px 0 0}button{cursor:pointer;color:#192414;background:var(--green);border:1px solid #b8e38c;padding:9px 15px;font-weight:700}.quiet{background:#263123;color:#e6eedc;border-color:#52624b}button:disabled{opacity:.55;cursor:wait}.notice{color:#dfedcf;margin:12px 0;overflow-wrap:anywhere}.notice:empty{margin:0}.notice[data-error=true]{color:#ffb6a3}dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px}dd{margin:0;font-weight:600;overflow-wrap:anywhere}#members{display:grid;gap:12px;margin:18px 0}.record{padding:14px;border:1px solid var(--line);background:#172016;border-radius:5px}.record small{overflow-wrap:anywhere}.record select{width:auto;max-width:100%}.record .buttons{margin-top:10px}.horizontal>label{flex:1;min-width:150px}.horizontal input,.horizontal select{display:block;margin-top:5px}.secondary-link{font-size:.95rem}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+</style>
+</head>
+<body><header><div><a href="https://hiperion.my.id/"><b>HIPERION REBORN</b></a><button class="quiet" id="logout" hidden>Keluar</button></div></header>
+<main><h1>Portal member</h1><div class="notice" id="message" role="status" aria-live="polite"></div>
+<section id="login" class="panel"><h2>Masuk atau daftar</h2><p>Kami akan mengirim kode sekali pakai ke emailmu. Member dan admin masuk dari sini.</p>
+<form id="emailForm"><label for="email">Email</label><input id="email" type="email" maxlength="254" autocomplete="email" required><div class="buttons"><button>Kirim kode</button></div></form>
+<form id="otpForm" hidden><p>Kode dikirim ke <b id="destination"></b>. Periksa juga folder spam.</p><label for="code">Kode 8 angka</label><input id="code" type="text" pattern="[0-9]{8}" required maxlength="8" inputmode="numeric" autocomplete="one-time-code"><div class="buttons"><button>Verifikasi email</button><button type="button" class="quiet" id="change">Ubah email / kirim ulang</button></div></form></section>
+<section id="signup" class="panel" hidden><h2>Daftar member</h2><p>Masukkan gamertag seperti yang terlihat di profil Minecraft Bedrock.</p><form id="register"><label for="tag">Gamertag Bedrock</label><input id="tag" maxlength="22" required><label class="check"><input type="checkbox" id="consent" required> Saya setuju email dan gamertag disimpan di spreadsheet privat Hiperion Reborn untuk pengelolaan keanggotaan.</label><div class="buttons"><button>Kirim pendaftaran</button></div></form></section>
+<section id="profile" class="panel" hidden><h2>Dashboard member</h2><dl><dt>Gamertag</dt><dd id="myTag"></dd><dt>Email</dt><dd id="myEmail"></dd><dt>Status</dt><dd id="myState"></dd><dt>Terdaftar</dt><dd id="myDate"></dd></dl><p id="explanation" style="margin-top:15px"></p><div class="buttons"><button class="quiet" id="reloadProfile">Perbarui status</button><a class="secondary-link" href="https://chat.whatsapp.com/Efk8Ql1mut7A6SnAsnLxyx" target="_blank" rel="noopener noreferrer">Grup WhatsApp</a></div></section>
+<section id="admin" class="panel wide" hidden><h2>Dashboard admin</h2><p id="counts"></p><form id="filters" class="horizontal"><label>Cari email atau gamertag<input id="query" type="search" maxlength="100"></label><label>Status<select id="filter"><option value="">Semua status</option></select></label><button>Tampilkan</button></form><div id="members"></div><div class="buttons"><button id="prev" class="quiet">Sebelumnya</button><span id="page"></span><button id="next" class="quiet">Berikutnya</button></div></section></main>
+<script>
+const $ = id => document.getElementById(id);
+const states = ['Menunggu','Aktif','Ditolak','Ditangguhkan'];
+const descriptions = {Menunggu:'Pendaftaranmu sedang ditinjau admin.',Aktif:'Keanggotaan komunitasmu sudah disetujui.',Ditolak:'Pendaftaranmu ditolak. Hubungi admin di grup jika membutuhkan bantuan.',Ditangguhkan:'Keanggotaanmu ditangguhkan. Hubungi admin untuk informasi lebih lanjut.'};
+let token = '';
+let email = '';
+let page = 1;
+let pages = 1;
+let working = false;
+function rpc(name, ...args) {
+  return new Promise((resolve,reject) => {
+    google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[name](...args);
+  });
+}
+function note(text, error=false) {
+  $('message').textContent = text;
+  $('message').dataset.error = String(error);
+}
+function setSignedOut() {
+  token=''; $('login').hidden=false; $('emailForm').hidden=false; $('otpForm').hidden=true;
+  for (const id of ['profile','signup','admin','logout']) $(id).hidden=true;
+  for (const id of ['myTag','myEmail','myDate','myState','destination','counts','members']) $(id).replaceChildren();
+  $('otpForm').reset(); $('emailForm').reset(); $('register').reset(); $('filters').reset(); email=''; page=1;
+}
+async function run(action) {
+  if (working) return;
+  working=true;
+  const controls = [...document.querySelectorAll('button:not(:disabled)')];
+  controls.forEach(b=>b.disabled=true);
+  note('Memproses…');
+  try {await action(); if ($('message').textContent==='Memproses…') note('');}
+  catch(e) {const reason=(e.message||'Coba lagi sebentar.').replace(/^Exception: /,''); if(reason.includes('Sesi berakhir')) setSignedOut(); note(reason,true);}
+  finally {working=false;controls.forEach(b=>b.disabled=false);$('prev').disabled=page<=1;$('next').disabled=page>=pages;}
+}
+function submit(id, action) {$(id).addEventListener('submit', e=>{e.preventDefault();run(action);});}
+function option(value) {const o=document.createElement('option');o.value=value;o.textContent=value;return o;}
+states.forEach(s=>$('filter').append(option(s)));
+async function loadProfile() {
+  const account = await rpc('getAccount',token);
+  $('login').hidden=true; $('logout').hidden=false;
+  $('signup').hidden=Boolean(account.member) || account.admin;
+  $('profile').hidden=!account.member; $('admin').hidden=!account.admin;
+  if (account.member) {
+    const m=account.member;
+    $('myTag').textContent=m.gamertag;$('myEmail').textContent=m.email;$('myState').textContent=m.status;
+    const d = new Date(m.joined); $('myDate').textContent=Number.isNaN(d.getTime())?m.joined:d.toLocaleDateString('id-ID');
+    $('explanation').textContent=descriptions[m.status] || '';
+  }
+  if(account.admin) await loadAdmin(1);
+}
+async function loadAdmin(number) {
+  const data=await rpc('listMembers',token,$('filter').value,$('query').value,number);
+  page=data.page; pages=data.pages;
+  $('counts').textContent=data.total+' member terdaftar · '+data.pending+' menunggu tinjauan';
+  $('page').textContent='Halaman '+page+' dari '+pages;
+  $('members').replaceChildren();
+  if(!data.members.length) $('members').textContent='Belum ada member yang cocok.';
+  for(const member of data.members) {
+    const card=document.createElement('article');card.className='record';
+    const title=document.createElement('h3');title.textContent=member.gamertag;
+    const meta=document.createElement('small');meta.textContent=member.email+' · '+member.status;
+    const actions=document.createElement('div');actions.className='buttons';
+    const select=document.createElement('select');select.setAttribute('aria-label','Status untuk '+member.gamertag);
+    states.forEach(s=>select.append(option(s)));select.value=member.status;
+    const save=document.createElement('button');save.textContent='Simpan status';
+    save.onclick=()=>run(async()=>{await rpc('setMemberStatus',token,member.id,member.status,select.value);await loadAdmin(page);note('Status member disimpan.');});
+    actions.append(select,save);card.append(title,meta,actions);$('members').append(card);
+  }
+}
+submit('emailForm',async()=>{email=$('email').value.trim();await rpc('requestCode',email);$('destination').textContent=email;$('emailForm').hidden=true;$('otpForm').hidden=false;$('code').focus();});
+$('change').onclick=()=>{$('emailForm').hidden=false;$('otpForm').hidden=true;$('otpForm').reset();$('email').focus();note('');};
+submit('otpForm',async()=>{token=await rpc('verifyCode',email,$('code').value);$('code').value='';await loadProfile();});
+submit('register',async()=>{await rpc('registerMember',token,$('tag').value,$('consent').checked);await loadProfile();note('Pendaftaran tersimpan.');});
+submit('filters',()=>loadAdmin(1));
+$('reloadProfile').onclick=()=>run(loadProfile);
+$('prev').onclick=()=>run(()=>loadAdmin(page-1));$('next').onclick=()=>run(()=>loadAdmin(page+1));
+$('logout').onclick=()=>run(async()=>{try {await rpc('signOut',token);} finally {setSignedOut();}note('Kamu sudah keluar.');});
+</script></body></html>

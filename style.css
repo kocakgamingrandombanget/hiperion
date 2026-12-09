@@ -78,3 +78,6 @@ dialog{width:min(460px,calc(100% - 32px));max-height:88dvh;overflow:auto;overscr
 .server-activity[data-state=online] .server-state i{background:#abdf72}
 .server-activity[data-state=offline] .server-state i{background:#f09c82}
 .player-count{border-left:1px solid #677361;padding-left:12px;font-variant-numeric:tabular-nums}.player-count .ui{height:16px;width:16px}
+
+.community:hover strong,.community:focus-visible strong{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+.member-landing{padding-block:clamp(56px,12vw,150px);max-width:750px}.member-landing h1{font:750 clamp(2.4rem,7vw,4.2rem)/1.05 'Segoe UI',Arial,sans-serif;letter-spacing:-.05em;text-shadow:none}.member-landing p{max-width:570px;color:var(--muted)}

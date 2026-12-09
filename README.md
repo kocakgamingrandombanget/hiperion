@@ -17,3 +17,11 @@ Edit `server-config.js` untuk mengubah nama, alamat, dan port pada dialog serta 
 ## Pratinjau lokal
 
 Buka `index.html` di browser atau jalankan `python -m http.server 8000` dari root proyek dan buka `http://localhost:8000/`.
+
+## Member dan komunitas
+
+Menu **Portal Member** membuka pendaftaran, dashboard member, dan dashboard admin. Data disimpan di Google Sheet privat milik pengelola. Panduan aktivasi tersedia di [membership](./membership/README.md). Tautan grup WhatsApp ada di bagian **Komunitas** pada beranda.
+
+## Status Bedrock
+
+Website membaca metadata NetherNet di `GET /v1/join` melalui HTTPS. Jika endpoint tidak dapat dibaca browser, website memakai pemeriksa Bedrock yang mendukung NetherNet dan RakNet. Gangguan DNS, respons kedaluwarsa, atau ping UDP tanpa jawaban menampilkan status belum tersedia.

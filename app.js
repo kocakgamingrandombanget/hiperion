@@ -2,6 +2,7 @@
 
 const config = window.SERVER_CONFIG;
 const icons = {
+  chat: '<path d="M21 11a9 9 0 0 1-13 8l-5 2 1-5a9 9 0 1 1 17-5z"/><path d="M8 9h8m-8 4h5"/>',
   copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V4H4v12h4"/>',
   play: '<path fill="currentColor" stroke="none" d="m6 3 15 9-15 9z"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="m16.2 7.8-2.8 5.6-5.6 2.8 2.8-5.6z"/>',
@@ -108,7 +109,7 @@ menu.addEventListener('click', event => {
 });
 document.addEventListener('click', e => { if (!e.target.closest('.nav-wrap') || e.target.closest('nav a')) setMenu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
-const links = Array.from(nav.querySelectorAll('a'));
+const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
 const sections = links.map(link => document.querySelector(link.hash));
 let navQueued = false;
 function updateNav() {

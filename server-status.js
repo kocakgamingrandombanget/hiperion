@@ -4,7 +4,9 @@
   const stateLabel = document.getElementById('server-state');
   const playersLabel = document.getElementById('player-count');
   const { address, port } = window.SERVER_CONFIG;
-  const endpoint = 'https://api.mcstatus.io/v2/status/bedrock/' + encodeURIComponent(address) + ':' + encodeURIComponent(port);
+  const authority = address + ':' + port;
+  const directUrl = 'https://' + authority + '/v1/join';
+  const checkerUrl = 'https://mcapi.tr/api/v1/status/' + encodeURIComponent(address) + ':' + port + '?edition=bedrock';
   const interval = 60_000;
   let busy = false;
   let lastRequest = 0;
@@ -16,20 +18,45 @@
     playersLabel.textContent = players;
   }
 
+  async function request(url, timeoutMs, allow404 = false) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await fetch(url, { signal: controller.signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
+      if (!response.ok && !(allow404 && response.status === 404)) throw new Error('Pemeriksaan gagal');
+      return await response.json();
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  async function readStatus() {
+    try {
+      const info = await request(directUrl, 4500);
+      if (Number.isInteger(info.protocol) && info.protocol > 0 && typeof info.version === 'string') {
+        return { online: true, players: { online: info.players, max: info.maxPlayers } };
+      }
+    } catch {
+      // A dedicated server may expose NetherNet without permitting browser CORS.
+    }
+    const result = await request(checkerUrl, 14000, true);
+    const expires = Date.parse(result.cache_expires_at);
+    if (typeof result.online !== 'boolean' || result.stale || (Number.isFinite(expires) && expires + interval < Date.now())) {
+      throw new Error('Hasil tidak tersedia');
+    }
+    if (!result.online && (result.query?.edition !== 'bedrock' || !result.ip_address ||
+        ['UDP_NO_RESPONSE', 'DNS_NO_RECORD', 'LOOKUP_DEADLINE', 'TIMEOUT'].includes(result.reason_code))) {
+      throw new Error('Status Bedrock belum terkonfirmasi');
+    }
+    return result;
+  }
+
   async function refresh() {
     if (document.hidden || busy || Date.now() - lastRequest < interval) return;
     busy = true;
     lastRequest = Date.now();
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20_000);
     try {
-      const response = await fetch(endpoint, { signal: controller.signal, cache: 'no-store', credentials: 'omit' });
-      if (!response.ok) throw new Error('Layanan status tidak tersedia');
-      const result = await response.json();
-      if (typeof result.online !== 'boolean' ||
-          (Number.isFinite(result.expires_at) && Date.now() > result.expires_at + interval)) {
-        throw new Error('Data status tidak valid atau kedaluwarsa');
-      }
+      const result = await readStatus();
       if (result.online) {
         const count = result.players?.online;
         const max = result.players?.max;
@@ -46,7 +73,6 @@
     } catch {
       render('unknown', 'Status belum tersedia', 'Pemain: —');
     } finally {
-      clearTimeout(timeout);
       busy = false;
     }
   }
