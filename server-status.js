@@ -29,7 +29,7 @@
 
   async function readStatus() {
     const host = String(address ?? '').trim();
-    const portText = String(port ?? '').trim() || '19132';
+    const portText = String(port ?? '').trim();
     if (!/^(?:[a-z0-9.-]+|\[?[a-f0-9:]+\]?)$/i.test(host) ||
         !/^\d{1,5}$/.test(portText) || +portText < 1 || +portText > 65535) return { online: null };
     const addressHost = host.includes(':') ? '[' + host.replace(/^\[|\]$/g, '') + ']' : host;

@@ -1,6 +1,6 @@
 # Hiperion Reborn
 
-Website komunitas Minecraft Bedrock Indonesia. Alamat server adalah `play.hiperion.my.id`, port `19132`. Seluruh gambar, ikon, font, CSS, dan JavaScript disertakan di dalam proyek.
+Website komunitas Minecraft Bedrock Indonesia. Alamat server adalah `play.hiperion.my.id`, port `28280`. Seluruh gambar, ikon, font, CSS, dan JavaScript disertakan di dalam proyek.
 
 ## GitHub Pages
 
