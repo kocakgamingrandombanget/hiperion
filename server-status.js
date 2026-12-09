@@ -4,9 +4,6 @@
   const stateLabel = document.getElementById('server-state');
   const playersLabel = document.getElementById('player-count');
   const { address, port } = window.SERVER_CONFIG;
-  const authority = address + ':' + port;
-  const directUrl = 'https://' + authority + '/v1/join';
-  const checkerUrl = 'https://mcapi.tr/api/v1/status/' + encodeURIComponent(address) + ':' + port + '?edition=bedrock';
   const interval = 60_000;
   let busy = false;
   let lastRequest = 0;
@@ -18,12 +15,12 @@
     playersLabel.textContent = players;
   }
 
-  async function request(url, timeoutMs, allow404 = false) {
+  async function request(url) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), timeoutMs);
+    const timeout = setTimeout(() => controller.abort(), 10_000);
     try {
       const response = await fetch(url, { signal: controller.signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
-      if (!response.ok && !(allow404 && response.status === 404)) throw new Error('Pemeriksaan gagal');
+      if (!response.ok) throw new Error('Pemeriksaan gagal');
       return await response.json();
     } finally {
       clearTimeout(timeout);
@@ -31,24 +28,30 @@
   }
 
   async function readStatus() {
+    const host = String(address ?? '').trim();
+    const portText = String(port ?? '').trim() || '19132';
+    if (!/^(?:[a-z0-9.-]+|\[?[a-f0-9:]+\]?)$/i.test(host) ||
+        !/^\d{1,5}$/.test(portText) || +portText < 1 || +portText > 65535) return { online: null };
+    const addressHost = host.includes(':') ? '[' + host.replace(/^\[|\]$/g, '') + ']' : host;
+    const target = addressHost + ':' + Number(portText);
+    let primaryUnreachable = false;
     try {
-      const info = await request(directUrl, 4500);
-      if (Number.isInteger(info.protocol) && info.protocol > 0 && typeof info.version === 'string') {
-        return { online: true, players: { online: info.players, max: info.maxPlayers } };
+      const data = await request('https://www.minecraftpinger.com/api/v1/' + target);
+      if (data?.message === 'ok' && data.server?.edition === 'bedrock') {
+        return { online: true, players: data.server.players };
       }
+      primaryUnreachable = data?.message === 'ok' && data.server === null;
     } catch {
-      // A dedicated server may expose NetherNet without permitting browser CORS.
+      // The secondary checker can still confirm a reachable server.
     }
-    const result = await request(checkerUrl, 14000, true);
-    const expires = Date.parse(result.cache_expires_at);
-    if (typeof result.online !== 'boolean' || result.stale || (Number.isFinite(expires) && expires + interval < Date.now())) {
-      throw new Error('Hasil tidak tersedia');
+    try {
+      const data = await request('https://api.mcsrvstat.us/bedrock/3/' + target);
+      if (data?.online === true) return data;
+      if (primaryUnreachable && data?.online === false) return { online: false };
+    } catch {
+      // An unavailable status service is inconclusive.
     }
-    if (!result.online && (result.query?.edition !== 'bedrock' || !result.ip_address ||
-        ['UDP_NO_RESPONSE', 'DNS_NO_RECORD', 'LOOKUP_DEADLINE', 'TIMEOUT'].includes(result.reason_code))) {
-      throw new Error('Status Bedrock belum terkonfirmasi');
-    }
-    return result;
+    return { online: null };
   }
 
   async function refresh() {
@@ -57,7 +60,7 @@
     lastRequest = Date.now();
     try {
       const result = await readStatus();
-      if (result.online) {
+      if (result.online === true) {
         const count = result.players?.online;
         const max = result.players?.max;
         let players = 'Pemain: —';
@@ -67,8 +70,10 @@
             : count + ' pemain online';
         }
         render('online', 'Server online', players);
+      } else if (result.online === false) {
+        render('offline', 'Tidak terjangkau', 'Pemain: —');
       } else {
-        render('offline', 'Server offline', 'Pemain: —');
+        render('unknown', 'Status belum tersedia', 'Pemain: —');
       }
     } catch {
       render('unknown', 'Status belum tersedia', 'Pemain: —');

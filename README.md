@@ -24,4 +24,4 @@ Menu **Portal Member** membuka pendaftaran, dashboard member, dan dashboard admi
 
 ## Status Bedrock
 
-Website membaca metadata NetherNet di `GET /v1/join` melalui HTTPS. Jika endpoint tidak dapat dibaca browser, website memakai pemeriksa Bedrock yang mendukung NetherNet dan RakNet. Gangguan DNS, respons kedaluwarsa, atau ping UDP tanpa jawaban menampilkan status belum tersedia.
+Website memeriksa alamat dan port di `server-config.js` melalui [MinecraftPinger](https://www.minecraftpinger.com/). Jika layanan pertama belum mengonfirmasi server Bedrock online, website memeriksa [MCSrvStat](https://api.mcsrvstat.us/). Jumlah pemain berasal dari layanan yang mengonfirmasi server online. Label **Tidak terjangkau** hanya muncul jika kedua pemeriksa memberikan hasil negatif. Hasil yang belum pasti menampilkan **Status belum tersedia**. Pengecekan diulang setiap 60 detik selama halaman aktif.
