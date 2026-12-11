@@ -1,13 +1,20 @@
-.map-page{padding-block:clamp(28px,5vw,64px)}
-.map-page h1{font:750 clamp(2.3rem,6vw,4rem)/1.05 "Segoe UI",Arial,sans-serif;letter-spacing:-.055em;text-shadow:none;margin:0 0 12px}
-.map-page h1 span{color:var(--accent)}
-.map-page>p{color:var(--muted);max-width:680px}
-.seed-form{background:var(--panel);border:1px solid var(--edge);border-radius:6px;padding:clamp(15px,2.5vw,26px);margin:24px 0}
-.seed-fields,.seed-tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.seed-fields{align-items:end}.seed-fields label{display:grid;gap:5px;font-weight:650;flex:1}.seed-fields label:first-child{flex:2;min-width:min(100%,200px)}
-.seed-fields select,.seed-fields input{width:100%;min-width:0;color:var(--text);background:#131912;border:1px solid #687561;border-radius:4px;padding:10px 12px;min-height:46px;font:inherit}
-.seed-tools{margin:18px 0 0}.file-picker{position:relative;padding:8px 14px;border:1px solid #54634d;border-radius:3px;background:#253122;color:var(--text);font-weight:650}
-.file-picker input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.file-picker:focus-within,.seed-fields :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.text-action{border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;color:var(--accent);padding:8px 0}
-.seed-note{font-size:.93rem;color:var(--muted);margin:10px 0 0}#feedback:empty{display:none}#feedback{margin:10px 0 0;color:var(--accent)}#feedback[data-error=true]{color:#ffc1ad}
-@media(max-width:620px){.seed-fields{display:grid;grid-template-columns:1fr}.seed-fields .primary{width:100%}.map-page{width:94%}}
+.atlas{padding-block:clamp(24px,4vw,52px);max-width:1100px}
+.intro,.toolbar,.readout,.toolbar form,.controls,.seed{display:flex;align-items:center}
+.intro,.toolbar,.readout{justify-content:space-between;gap:14px}.intro{margin-bottom:22px}
+.intro .kicker{margin:0;font-size:.72rem}.atlas h1{font-size:clamp(2.8rem,6vw,4.7rem);margin:10px 0 0}.atlas h1 span{color:var(--accent)}
+.seed{align-items:flex-end;flex-direction:column;margin:0;color:var(--muted);font-size:.84rem}.seed strong{color:var(--accent);font:700 1rem var(--mono)}
+.panel{background:var(--panel);border:1px solid #465141;border-radius:6px;overflow:hidden}
+.toolbar,.readout{padding:12px clamp(12px,2vw,24px);flex-wrap:wrap}.toolbar h2{font-size:1.25rem;letter-spacing:0}
+.toolbar form{flex-wrap:wrap;gap:8px}.toolbar label{font:600 .86rem var(--mono);color:var(--muted)}
+.toolbar input{width:5.5rem;border:1px solid #58644e;border-radius:3px;padding:8px 5px;color:var(--text);background:#131713;font:inherit}
+.viewport{position:relative;width:100%;height:clamp(320px,58vh,650px);border-block:1px solid #485341;overflow:hidden;background:#252e25;touch-action:none;cursor:grab;user-select:none}
+.viewport.dragging{cursor:grabbing}.viewport:focus-visible{outline:3px solid white;outline-offset:-4px}
+#biome-map{position:absolute;left:50%;top:50%;width:100%;height:auto;max-width:none;transform:translate(-50%,-50%);image-rendering:pixelated;pointer-events:none}
+.compass,.scale,.controls button{background:#182119ee;color:white;border:1px solid #67735c;border-radius:3px;font:700 .8rem var(--mono)}
+.compass,.scale,.controls,.cross{position:absolute}.compass{top:12px;left:12px;padding:6px 9px;pointer-events:none}
+.controls{right:12px;top:12px;flex-direction:column;gap:5px}.controls button{width:42px;height:42px;font-size:1.4rem}
+.controls button:hover{background:#3b4933}.controls button:disabled{opacity:.55;cursor:default}
+.scale{left:12px;bottom:12px;text-align:center;pointer-events:none;font-size:.74rem;white-space:nowrap}.scale:empty{display:none}
+.cross{top:50%;left:50%;width:13px;height:13px;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 2px #172418,inset 0 0 0 1px #172418;border-radius:50%;pointer-events:none}
+.readout strong{color:var(--accent)}.readout span{font:.92rem var(--mono)}.help,.coverage{color:var(--muted);margin:12px 0 0}.coverage{font-size:.88rem}
+@media(max-width:620px){.atlas{width:94%}.toolbar{gap:8px}.toolbar input{width:4.4rem}.toolbar label{white-space:nowrap}.intro{align-items:flex-end}.viewport{height:clamp(320px,55svh,500px)}}

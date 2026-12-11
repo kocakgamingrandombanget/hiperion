@@ -3,34 +3,44 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#141813">
-  <title>Peta Seed Bedrock · Hiperion Reborn</title>
+  <title>Peta Dunia · Hiperion Reborn</title>
   <link rel="icon" href="./assets/grass-block.png">
-  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./peta.css">
-  <script src="./peta.js?v=2" type="module"></script>
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./peta.css?v=3">
+  <script src="./peta.js?v=3" type="module"></script>
 </head>
 <body>
 <header><div class="wrap nav-wrap">
   <a class="brand" href="./"><img src="./assets/grass-block.png" width="42" height="42" alt=""><span>HIPERION<small>REBORN</small></span></a>
   <a class="copy-top" href="./">Beranda</a>
 </div></header>
-<main class="wrap map-page">
-  <h1>Peta seed Bedrock<span>.</span></h1>
-  <p>Jelajahi bioma dan struktur duniamu. Gunakan versi Bedrock yang dipakai saat wilayah tersebut pertama kali terbentuk.</p>
-  <form id="seed-form" class="seed-form" action="https://mcseeder.com/seed/" method="get" target="_blank" rel="noopener noreferrer">
-    <div class="seed-fields">
-      <label>Seed dunia<input id="seed" name="seed" type="text" placeholder="Masukkan angka seed" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="feedback"></label>
-      <label>Versi Bedrock<select id="version" name="version"><option>26.70</option><option>26.50</option><option>26.30</option><option>1.21.90</option><option>1.21.60</option><option>1.21.50</option><option>1.21</option><option>1.20.60</option><option>1.20</option><option>1.19</option><option>1.18</option></select></label>
-      <input type="hidden" name="edition" value="bedrock">
-      <button class="primary" type="submit">Tampilkan peta</button>
+<main class="wrap atlas">
+  <div class="intro">
+    <div><p class="kicker"><i></i> MINECRAFT BEDROCK</p><h1>Peta dunia<span>.</span></h1></div>
+    <p class="seed"><span>Seed Hiperion</span><strong>2394852046</strong></p>
+  </div>
+  <div class="panel">
+    <div class="toolbar"><h2>Overworld</h2>
+      <form id="jump" aria-label="Cari koordinat">
+        <label>X <input name="x" aria-label="Koordinat X" type="number" min="-4096" max="4095" placeholder="0" required></label>
+        <label>Z <input name="z" aria-label="Koordinat Z" type="number" min="-4096" max="4095" placeholder="0" required></label>
+        <button class="copy-top">Cari</button>
+      </form>
     </div>
-    <div class="seed-tools">
-      <label class="file-picker"><input id="level-file" type="file" accept=".dat"><span>Baca level.dat</span></label>
-      <button type="button" class="text-action" id="example">Coba seed contoh</button>
+    <div class="viewport" id="view">
+      <img id="biome-map" src="./assets/overworld-2394852046.png" alt="Peta bioma Overworld Hiperion, dengan utara di atas." draggable="false" width="2048" height="2048">
+      <div class="compass" aria-hidden="true">▲ U</div>
+      <div class="cross" aria-hidden="true"></div>
+      <div class="controls" aria-label="Kontrol peta">
+        <button id="plus" aria-label="Perbesar peta">+</button><button id="minus" aria-label="Perkecil peta">−</button>
+        <button id="home" aria-label="Kembali ke koordinat nol" title="Kembali ke 0, 0">⌖</button>
+      </div>
+      <div class="scale" id="scale" aria-hidden="true"></div>
     </div>
-    <p class="seed-note">File dibaca di perangkatmu. Peta dibuka di tab baru. Seeder menerima seed dan versi Bedrock yang kamu pilih.</p>
-    <p id="feedback" role="status" aria-live="polite"></p>
-  </form>
-  <noscript>Aktifkan JavaScript untuk membaca seed dan membuka peta.</noscript>
+    <div class="readout"><strong id="biome">Memuat bioma…</strong><span id="coords">X 0 · Z 0</span></div>
+  </div>
+  <p class="help">Geser peta untuk membaca bioma di tengah, atau cari koordinat X dan Z. Gunakan tombol + dan − untuk mengubah skala.</p>
+  <p class="coverage">Prediksi bioma pada Y 64 untuk seed Hiperion, dari −4096 sampai 4095 di kedua sumbu. Versi saat chunk dibuat dapat memengaruhi hasil. Bangunan pemain tidak tercantum.</p>
+  <noscript>Aktifkan JavaScript untuk menggeser peta dan mencari koordinat.</noscript>
 </main>
 </body>
 </html>
