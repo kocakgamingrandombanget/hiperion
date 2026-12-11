@@ -11,32 +11,23 @@ function message(text, error = false) {
   feedback.textContent = text;
   feedback.dataset.error = String(error);
 }
-function showMap() {
-  let seed;
-  try { seed = numericSeed(input.value); }
-  catch (error) { message(error.message, true); input.focus(); return; }
-  const url = new URL('https://mcseeder.com/seed/');
-  url.search = new URLSearchParams({seed, version:version.value, edition:'bedrock'}).toString();
-  const frame = document.createElement('iframe');
-  frame.title = 'Peta interaktif Minecraft Bedrock dari Seeder';
-  frame.referrerPolicy = 'no-referrer';
-  frame.allowFullscreen = true;
-  frame.src = url.href;
-  input.value = seed;
-  document.querySelector('#map-caption').textContent = 'Bedrock ' + version.value + ' · Seed ' + seed;
-  document.querySelector('#map-link').href = url.href;
-  document.querySelector('#map-result').hidden = false;
-  document.querySelector('#map-host').replaceChildren(frame);
-  message('');
-  document.querySelector('#map-heading').focus();
-}
-form.addEventListener('submit', event => { event.preventDefault(); revision++; showMap(); });
+form.addEventListener('submit', event => {
+  revision++;
+  try {
+    input.value = numericSeed(input.value);
+    message('');
+  } catch (error) {
+    event.preventDefault();
+    message(error.message, true);
+    input.focus();
+  }
+});
 input.addEventListener('input', () => { revision++; message(''); });
 document.querySelector('#example').addEventListener('click', () => {
   revision++;
   input.value = '-815682053928111493';
   version.value = '26.70';
-  showMap();
+  form.requestSubmit();
 });
 filePicker.addEventListener('change', async () => {
   const file = filePicker.files[0];

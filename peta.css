@@ -1,15 +1,13 @@
 .map-page{padding-block:clamp(28px,5vw,64px)}
 .map-page h1{font:750 clamp(2.3rem,6vw,4rem)/1.05 "Segoe UI",Arial,sans-serif;letter-spacing:-.055em;text-shadow:none;margin:0 0 12px}
-.map-page h1 span,.map-toolbar a{color:var(--accent)}
+.map-page h1 span{color:var(--accent)}
 .map-page>p{color:var(--muted);max-width:680px}
 .seed-form{background:var(--panel);border:1px solid var(--edge);border-radius:6px;padding:clamp(15px,2.5vw,26px);margin:24px 0}
-.seed-fields,.seed-tools,.map-toolbar{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.seed-fields,.seed-tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .seed-fields{align-items:end}.seed-fields label{display:grid;gap:5px;font-weight:650;flex:1}.seed-fields label:first-child{flex:2;min-width:min(100%,200px)}
 .seed-fields select,.seed-fields input{width:100%;min-width:0;color:var(--text);background:#131912;border:1px solid #687561;border-radius:4px;padding:10px 12px;min-height:46px;font:inherit}
 .seed-tools{margin:18px 0 0}.file-picker{position:relative;padding:8px 14px;border:1px solid #54634d;border-radius:3px;background:#253122;color:var(--text);font-weight:650}
 .file-picker input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.file-picker:focus-within,.seed-fields :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .text-action{border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;color:var(--accent);padding:8px 0}
-.seed-note,#map-caption{font-size:.93rem;color:var(--muted);margin:10px 0 0}#feedback:empty{display:none}#feedback{margin:10px 0 0;color:var(--accent)}#feedback[data-error=true]{color:#ffc1ad}
-.map-toolbar{justify-content:space-between}.map-toolbar h2{font-size:1.65rem}.map-toolbar a{text-decoration:underline;text-underline-offset:3px}
-#map-host iframe{display:block;width:100%;height:clamp(450px,78vh,880px);border:1px solid var(--edge);border-radius:5px;background:var(--panel);margin-top:12px}
-@media(max-width:620px){.seed-fields{display:grid;grid-template-columns:1fr}.seed-fields .primary{width:100%}.map-page{width:94%}#map-host iframe{height:78svh;min-height:410px}}
+.seed-note{font-size:.93rem;color:var(--muted);margin:10px 0 0}#feedback:empty{display:none}#feedback{margin:10px 0 0;color:var(--accent)}#feedback[data-error=true]{color:#ffc1ad}
+@media(max-width:620px){.seed-fields{display:grid;grid-template-columns:1fr}.seed-fields .primary{width:100%}.map-page{width:94%}}

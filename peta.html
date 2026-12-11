@@ -6,7 +6,7 @@
   <title>Peta Seed Bedrock · Hiperion Reborn</title>
   <link rel="icon" href="./assets/grass-block.png">
   <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./peta.css">
-  <script src="./peta.js" type="module"></script>
+  <script src="./peta.js?v=2" type="module"></script>
 </head>
 <body>
 <header><div class="wrap nav-wrap">
@@ -16,23 +16,20 @@
 <main class="wrap map-page">
   <h1>Peta seed Bedrock<span>.</span></h1>
   <p>Jelajahi bioma dan struktur duniamu. Gunakan versi Bedrock yang dipakai saat wilayah tersebut pertama kali terbentuk.</p>
-  <form id="seed-form" class="seed-form">
+  <form id="seed-form" class="seed-form" action="https://mcseeder.com/seed/" method="get" target="_blank" rel="noopener noreferrer">
     <div class="seed-fields">
-      <label>Seed dunia<input id="seed" type="text" placeholder="Masukkan angka seed" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="feedback"></label>
-      <label>Versi Bedrock<select id="version"><option>26.70</option><option>26.50</option><option>26.30</option><option>1.21.90</option><option>1.21.60</option><option>1.21.50</option><option>1.21</option><option>1.20.60</option><option>1.20</option><option>1.19</option><option>1.18</option></select></label>
+      <label>Seed dunia<input id="seed" name="seed" type="text" placeholder="Masukkan angka seed" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="feedback"></label>
+      <label>Versi Bedrock<select id="version" name="version"><option>26.70</option><option>26.50</option><option>26.30</option><option>1.21.90</option><option>1.21.60</option><option>1.21.50</option><option>1.21</option><option>1.20.60</option><option>1.20</option><option>1.19</option><option>1.18</option></select></label>
+      <input type="hidden" name="edition" value="bedrock">
       <button class="primary" type="submit">Tampilkan peta</button>
     </div>
     <div class="seed-tools">
       <label class="file-picker"><input id="level-file" type="file" accept=".dat"><span>Baca level.dat</span></label>
       <button type="button" class="text-action" id="example">Coba seed contoh</button>
     </div>
-    <p class="seed-note">File dibaca di perangkatmu. Saat peta dibuka, seed dan versi diteruskan ke Seeder.</p>
+    <p class="seed-note">File dibaca di perangkatmu. Peta dibuka di tab baru. Seeder menerima seed dan versi Bedrock yang kamu pilih.</p>
     <p id="feedback" role="status" aria-live="polite"></p>
   </form>
-  <section id="map-result" hidden aria-labelledby="map-heading">
-    <div class="map-toolbar"><h2 id="map-heading" tabindex="-1">Peta dunia</h2><a id="map-link" href="https://mcseeder.com/seed/" target="_blank" rel="noopener noreferrer">Buka di tab baru</a></div>
-    <p id="map-caption"></p><div id="map-host"></div>
-  </section>
   <noscript>Aktifkan JavaScript untuk membaca seed dan membuka peta.</noscript>
 </main>
 </body>
